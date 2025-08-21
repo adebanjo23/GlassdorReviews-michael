@@ -17,12 +17,13 @@ export function Card({
   return (
     <AntdCard
       className={cn(
-        "shadow-sm border border-gray-200",
+        "shadow-sm border border-gray-200 w-full h-full",
         hover && "card-hover cursor-pointer",
         loading && "opacity-60",
         className
       )}
       loading={loading}
+      bodyStyle={{ padding: 0, height: "100%" }}
       {...props}
     >
       {children}

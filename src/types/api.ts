@@ -49,7 +49,29 @@ export interface CompanySearchParams {
   locale?: string;
 }
 
-// Review-related types (placeholder for future use)
+// Review-related types
+export interface Review {
+  id: string;
+  title?: string;
+  content: string;
+  rating: number;
+  datePosted: string;
+  verified: boolean;
+  reviewer: {
+    name: string;
+    location?: string;
+    reviewCount?: number;
+  };
+  helpful?: {
+    yes: number;
+    no: number;
+  };
+  companyResponse?: {
+    content: string;
+    datePosted: string;
+  };
+}
+
 export interface CompanyReviewsParams {
   companyDomain: string;
   datePosted?: string;
@@ -58,8 +80,9 @@ export interface CompanyReviewsParams {
 }
 
 export interface CompanyReviewsResponse {
-  // This will be defined when we get the actual review response structure
-  data: Record<string, unknown>;
+  reviews: Review[];
+  totalReviews: number;
+  totalPages: number;
   status: string;
   request_id: string;
 }
